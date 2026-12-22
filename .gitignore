@@ -1,8 +1,6 @@
 node_modules/
 dist/
+/local-preview/
 .env
 .env.local
-node_modules/
-dist/
-.env
-.env.local
+*.log

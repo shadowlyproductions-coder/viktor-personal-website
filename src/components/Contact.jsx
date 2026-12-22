@@ -1,63 +1,73 @@
-import { Mail, MapPin, Phone } from "lucide-react";
-import { personalInfo } from "../data/siteData.js";
+import { ArrowUp, ArrowUpRight, Copy, Check } from "lucide-react";
+import { useEffect, useState } from "react";
+import { contactEmailHref, personalInfo } from "../data/siteData.js";
 import AnimatedSection from "./AnimatedSection.jsx";
-import SectionHeading from "./SectionHeading.jsx";
+import { SectionLabel } from "./SectionHeading.jsx";
+
+function CopyEmail() {
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), 3000);
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setMessage("Email copied");
+    } catch {
+      setMessage("Select the address to copy it");
+    }
+  }
+
+  return (
+    <div className="relative">
+      <button type="button" className="copy-button" onClick={copyAddress} title="Copy email address" aria-label="Copy email address">
+        {message === "Email copied" ? <Check size={18} /> : <Copy size={18} />}
+      </button>
+      <span className="copy-message" role="status">{message}</span>
+    </div>
+  );
+}
 
 export default function Contact() {
   return (
-    <AnimatedSection id="contact">
-      <div className="container-shell">
-        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
-          <div>
-            <SectionHeading eyebrow="Contact" title="Let's Connect">
-              Open to roles in security, hospitality, customer support, and operations. If the work
-              demands focus and professionalism, I'm interested.
-            </SectionHeading>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4">
-            <a
-              href="mailto:stojanoskiv24@gmail.com?subject=Website%20Contact"
-              className="flex items-center gap-3 rounded-lg border border-white/[0.08] p-4 transition hover:border-electric/30 sm:gap-4 sm:p-5"
-            >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-electric sm:h-12 sm:w-12">
-                <Mail size={22} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm text-steel">Email</p>
-                <p className="break-words text-sm font-medium text-ice sm:text-base">{personalInfo.email}</p>
-              </div>
-            </a>
-
-            <a
-              href={`tel:${personalInfo.phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-3 rounded-lg border border-white/[0.08] p-4 transition hover:border-electric/30 sm:gap-4 sm:p-5"
-            >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-electric sm:h-12 sm:w-12">
-                <Phone size={22} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm text-steel">Phone</p>
-                <p className="text-sm font-medium text-ice sm:text-base">{personalInfo.phone}</p>
-              </div>
-            </a>
-
-            <div className="flex items-center gap-3 rounded-lg border border-white/[0.08] p-4 sm:gap-4 sm:p-5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-electric sm:h-12 sm:w-12">
-                <MapPin size={22} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm text-steel">Location</p>
-                <p className="text-sm font-medium text-ice sm:text-base">{personalInfo.location}</p>
-              </div>
+    <AnimatedSection id="contact" className="section-tint">
+      <div className="container-shell label-grid">
+        <SectionLabel>Contact</SectionLabel>
+        <div>
+          <h2>Let's <span>connect.</span></h2>
+          <p className="section-description">
+            Open to roles in security, hospitality, customer support, and operations. If the work
+            demands focus and professionalism, I'm interested.
+          </p>
+          <address className="contact-list">
+            <div className="flex items-center justify-between gap-2">
+              <a href={contactEmailHref}>
+                {personalInfo.email} <ArrowUpRight size={20} aria-hidden="true" />
+              </a>
+              <CopyEmail />
             </div>
-          </div>
+            <a href={`tel:${personalInfo.phone.replace(/\s/g, "")}`}>
+              {personalInfo.phone} <ArrowUpRight size={20} aria-hidden="true" />
+            </a>
+          </address>
         </div>
-
-        <footer className="mt-12 border-t border-white/[0.08] pt-6 text-center text-xs leading-6 text-steel/60 sm:mt-16 sm:pt-8 sm:text-sm">
-          <p>(c) 2026 Viktor Stojanoski. Professional personal brand website.</p>
-        </footer>
       </div>
     </AnimatedSection>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer>
+      <div className="container-shell footer-inner">
+        <p>&copy; {new Date().getFullYear()} {personalInfo.name}</p>
+        <p>{personalInfo.location}</p>
+        <a href="#home">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
+      </div>
+    </footer>
   );
 }

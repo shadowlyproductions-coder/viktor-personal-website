@@ -1,151 +1,134 @@
-import {
-  BadgeCheck,
-  BookOpenText,
-  Dumbbell,
-  Headphones,
-  Languages,
-  MapPin,
-  ScanLine,
-  ShieldCheck,
-  UserRoundCheck,
-} from "lucide-react";
+import { BookOpen, Headphones, Plane, ScanLine, UserRoundCheck } from "lucide-react";
 
 export const personalInfo = {
   name: "Viktor Stojanoski",
   location: "Zagreb, Croatia",
   email: "stojanoskiv24@gmail.com",
   phone: "+385 95 3606 329",
+  languages: [
+    { name: "English", level: "Advanced" },
+    { name: "Croatian", level: "Advanced" },
+    { name: "Macedonian", level: "Native" },
+  ],
 };
+
+const contactSubject = "Website Contact";
+
+export const contactEmailHref = `mailto:${personalInfo.email}?subject=${encodeURIComponent(contactSubject)}`;
+export const gmailComposeHref = `https://mail.google.com/mail/?${new URLSearchParams({
+  view: "cm",
+  fs: "1",
+  to: personalInfo.email,
+  su: contactSubject,
+})}`;
 
 export const navItems = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
+  { label: "Certifications", href: "#certifications" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
+  { label: "Mindset", href: "#brand" },
   { label: "Direction", href: "#direction" },
   { label: "Contact", href: "#contact" },
 ];
 
-export const highlights = [
-  { label: "Zagreb, Croatia", icon: MapPin },
-  { label: "Advanced English", icon: Languages },
-  { label: "Security and Hospitality", icon: ShieldCheck },
-  { label: "Strength and Discipline", icon: Dumbbell },
+export const certifications = [
+  {
+    name: "Aviation Security Certificates",
+    issuer: "Croatian Civil Aviation Agency",
+    issued: "11 June 2026",
+    icon: Plane,
+    details: [
+      { label: "M1, M3", value: "Valid until 26 May 2029" },
+      { label: "M4, M5", value: "Valid until 26 May 2031" },
+    ],
+  },
+  {
+    name: "120-Hour TESOL/TEFL Certificate",
+    issuer: "World TESOL Academy",
+    issued: "2026",
+    icon: BookOpen,
+    details: [{ label: "Credential ID", value: "WTA222130217" }],
+  },
 ];
 
 export const experience = [
   {
-    role: "Airport Security Officer",
-    company: "Securitas Group",
-    location: "Zagreb Airport, Croatia",
-    status: "Current Role",
-    responsibilities: [
-      "Passenger, staff, and luggage screening",
-      "X ray machine operation",
-      "Restricted area access control",
-      "Following strict airport safety procedures",
-      "Calm response to incidents and irregular situations",
-      "Professional interaction with passengers and airport staff",
-    ],
-  },
-  {
+    company: "Zagreb Airport",
     role: "Security Operator",
-    company: "Johnson Matthey",
-    location: "Skopje, North Macedonia",
-    status: "Previous Role",
-    responsibilities: [
-      "Security monitoring and operational support",
-      "Following procedures in a controlled environment",
-      "Supporting site safety and access control",
-      "Working with responsibility and attention to detail",
-    ],
+    dates: "2025 – Present",
+    location: "Zagreb, Croatia",
+    description: "At Franjo Tuđman Airport, I screen passengers, staff and baggage, operate X-ray equipment, control access to restricted areas and respond to incidents. I explain the screening process to passengers and work with colleagues across the airport.",
   },
   {
-    role: "Front Desk / Guest Experience Expert",
+    company: "Dubrovnik Airport",
+    role: "Security Operator",
+    dates: "2025",
+    location: "Dubrovnik, Croatia",
+    description: "At Ruđer Bošković Airport, I guided passengers through screening, screened staff and baggage, and coordinated with airport authorities and security teams.",
+  },
+  {
     company: "Marriott Hotels",
+    role: "Guest Experience Expert",
+    dates: "2023 – 2025",
     location: "Skopje, North Macedonia",
-    status: "Previous Role",
-    responsibilities: [
-      "Guest check in and check out",
-      "Reservation support",
-      "Billing and guest communication",
-      "Handling guest requests professionally",
-      "Coordinating with hotel departments",
-      "Delivering high quality customer service",
-    ],
+    description: "I managed front desk check-ins, check-outs, reservations and billing. I worked with hotel departments to resolve guest concerns and arrange welcome amenities.",
   },
   {
-    role: "Sales / Stationery Assistant",
-    company: "Charlie's Stationery",
+    company: "Charlie’s Stationery",
+    role: "Sales & Printing Assistant",
+    dates: "2022 – 2023",
     location: "Malta",
-    status: "Previous Role",
-    responsibilities: [
-      "Customer service",
-      "Sales support",
-      "Product assistance",
-      "Communication with customers in an international environment",
-    ],
+    description: "I helped customers with print orders, scanning and product selection. I coordinated production deadlines and looked after email, data entry and supplies.",
+  },
+  {
+    company: "Wine Bar & Restaurant Forca",
+    role: "Waiter",
+    dates: "2021 – 2022",
+    description: "I welcomed guests, handled reservations, took orders and kept the service area ready throughout each shift.",
+  },
+  {
+    company: "Sport Vision",
+    role: "Sales Assistant",
+    dates: "2021 – 2022",
+    description: "I helped customers find products, recommended options based on their needs and handled checkout.",
+  },
+  {
+    company: "Carpe Diem Beach",
+    role: "Assistant Waiter",
+    dates: "2021",
+    location: "Hvar, Croatia",
+    description: "During a three-month season, I prepared the service area, took orders and served food and drinks alongside the team during busy shifts.",
+  },
+  {
+    company: "Johnson Matthey",
+    role: "Security Operator",
+    dates: "2020 – 2021",
+    location: "Skopje, North Macedonia",
+    description: "As a licensed guard with NIKOB Security, I patrolled the site, monitored surveillance equipment and controlled entry to the premises.",
   },
 ];
 
 export const skillGroups = [
   {
-    title: "Security and Operations",
+    title: "Security & Operations",
     icon: ScanLine,
-    skills: [
-      "Airport screening",
-      "X ray operation",
-      "Access control",
-      "Procedure compliance",
-      "Risk awareness",
-      "Incident response",
-    ],
+    skills: ["Airport screening", "X-ray operation", "Access control", "Procedure compliance", "Risk awareness", "Incident response"],
   },
   {
     title: "Customer Service",
     icon: Headphones,
-    skills: [
-      "Guest relations",
-      "Professional communication",
-      "Problem solving",
-      "Calm under pressure",
-      "Multicultural communication",
-      "Conflict handling",
-    ],
+    skills: ["Guest relations", "Professional communication", "Problem solving", "Complaint handling", "Multicultural communication", "Conflict resolution"],
   },
   {
     title: "Personal Strengths",
-    icon: BadgeCheck,
-    skills: [
-      "Discipline",
-      "Reliability",
-      "Adaptability",
-      "Fast learning",
-      "Physical fitness",
-      "Strong work ethic",
-    ],
+    icon: UserRoundCheck,
+    skills: ["Discipline", "Reliability", "Adaptability", "Composure under pressure", "Teamwork", "Time management"],
   },
   {
-    title: "Career Development",
-    icon: BookOpenText,
-    skills: [
-      "TESOL and TEFL learning",
-      "Copywriting practice",
-      "iGaming risk and fraud interest",
-      "IT and cybersecurity self study",
-    ],
+    title: "Career Interests",
+    icon: BookOpen,
+    skills: ["English teaching", "Copywriting", "iGaming risk and fraud", "IT and cybersecurity", "Artificial intelligence"],
   },
-];
-
-export const brandStats = [
-  { label: "Training Mindset", value: "Consistent" },
-  { label: "Work Style", value: "Calm" },
-  { label: "Standard", value: "Professional" },
-  { label: "Direction", value: "Forward" },
-];
-
-export const profilePillars = [
-  { label: "Discipline", icon: Dumbbell },
-  { label: "Reliability", icon: UserRoundCheck },
-  { label: "Procedure", icon: ShieldCheck },
 ];
