@@ -1,4 +1,4 @@
-import { BookOpen, BrainCircuit, Headphones, Plane, ScanLine, UserRoundCheck, UsersRound } from "lucide-react";
+import { BookOpen, BrainCircuit, Gamepad2, Headphones, Plane, ScanLine, UserRoundCheck, UsersRound } from "lucide-react";
 
 export const personalInfo = {
   name: "Viktor Stojanoski",
@@ -140,6 +140,11 @@ export const skillGroups = [
     title: "Customer Service",
     icon: Headphones,
     skills: ["Guest relations", "Professional communication", "Problem solving", "Complaint handling", "Multicultural communication", "Conflict resolution"],
+  },
+  {
+    title: "Digital Skills",
+    icon: Gamepad2,
+    skills: ["Game development", "Unity", "Blender", "AI-assisted workflows"],
   },
   {
     title: "Personal Strengths",
