@@ -9,12 +9,13 @@ export default function About() {
         <h2><SectionLabel>About me</SectionLabel></h2>
         <div>
           <p className="intro-statement">
-            I have a background in aviation security and hospitality &mdash; roles that
-            demand <span>composure, sharp communication, and consistent professionalism.</span>
+            Aviation security professional and <span>independent game developer</span> with
+            a background in hospitality and a strong interest in artificial intelligence,
+            IT and digital innovation.
           </p>
           <p className="section-description">
-            I work well under pressure and hold myself to a high standard in everything I do.
-            {" "}I pick up new tools quickly and enjoy experimenting with AI to automate everyday tasks.
+            Experienced with Unity, Blender and AI-assisted workflows, with a proactive
+            approach to problem-solving and continuous professional development.
           </p>
           <dl className="language-list">
             {personalInfo.languages.map(({ name, level }) => (
