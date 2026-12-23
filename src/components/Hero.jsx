@@ -28,7 +28,7 @@ export default function Hero() {
         </motion.div>
         <div className="hero-bottom">
           <p className="hero-subtitle">
-            Airport Security &amp; Hospitality<br />Professional &mdash; Customer Focused
+            Aviation Security &amp; Hospitality<br />Professional &mdash; Customer Focused
           </p>
           <div className="hero-actions flex flex-wrap items-center gap-3">
             <a className="action action-primary" href="#experience">

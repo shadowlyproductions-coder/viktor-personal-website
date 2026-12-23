@@ -9,7 +9,7 @@ export default function About() {
         <h2><SectionLabel>About me</SectionLabel></h2>
         <div>
           <p className="intro-statement">
-            I have a background in airport security and hospitality &mdash; roles that
+            I have a background in aviation security and hospitality &mdash; roles that
             demand <span>composure, sharp communication, and consistent professionalism.</span>
           </p>
           <p className="section-description">
