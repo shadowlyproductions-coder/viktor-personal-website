@@ -1,4 +1,4 @@
-import { BookOpen, Headphones, Plane, ScanLine, UserRoundCheck } from "lucide-react";
+import { BookOpen, BrainCircuit, Headphones, Plane, ScanLine, UserRoundCheck, UsersRound } from "lucide-react";
 
 export const personalInfo = {
   name: "Viktor Stojanoski",
@@ -34,6 +34,26 @@ export const navItems = [
 ];
 
 export const certifications = [
+  {
+    name: "AI Foundations",
+    issuer: "OpenAI Academy",
+    issued: "23 December 2026",
+    icon: BrainCircuit,
+    verification: {
+      label: "Verify certificate",
+      url: "https://www.credential.net/3aae85cf-1708-454e-a2e4-56848fed3fc0",
+    },
+  },
+  {
+    name: "Building Effective Human-Agent Teams (Beta)",
+    issuer: "Claude Academy",
+    issued: "20 December 2026",
+    icon: UsersRound,
+    verification: {
+      label: "Verify badge",
+      url: "https://academy.claude.com/verify/c1935290a79ecb2c129f86a5bffe568e",
+    },
+  },
   {
     name: "Aviation Security Certificates",
     issuer: "Croatian Civil Aviation Agency",
