@@ -35,16 +35,6 @@ export const navItems = [
 
 export const certifications = [
   {
-    name: "Applied AI Foundations",
-    issuer: "OpenAI Academy",
-    issued: "25 December 2026",
-    icon: BrainCircuit,
-    verification: {
-      label: "Verify badge",
-      url: "https://www.credential.net/a28db2e5-59f5-40d2-873d-bc5e9353dfda",
-    },
-  },
-  {
     name: "AI Foundations",
     issuer: "OpenAI Academy",
     issued: "23 December 2026",
